@@ -1,36 +1,46 @@
+---
+name: update-github-info
+description: Draft website updates for Mona's GitHub Info site from official GitHub sources.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+safe-outputs:
+  create-pull-request:
+    title-prefix: "[mona] "
+    draft: true
+    fallback-as-issue: false
+tools:
+  edit:
+  web-fetch:
+network:
+  allowed:
+    - github.com
+    - github.blog
+engine:
+  id: copilot
+  copilot-sdk: true
+---
 
-on: workflow_dispatch: permissions: contents: write pull-requests: write tools: safe-outputs: true create-pull-request: true network: allow: - github.blog - github.blog/changelog
-Update Mona's GitHub Info
-Purpose
-Keep Mona's GitHub Info website up-to-date using recent GitHub announcements and release information.
+# Update Mona's GitHub Info website
 
-Sources
-Mona's notes in this repository
-GitHub Blog
-GitHub Changelog
-Allowed Files
-Only modify:
+Read `notes/mona-notes.md` before making changes.
 
-site/content/github-info.md
-Do not modify any other repository files.
+Review these sources for recent announcements and release information:
 
-Tasks
-Read Mona's notes.
-Review recent posts from the GitHub Blog.
-Review recent GitHub Changelog entries.
-Identify updates relevant to Mona's GitHub Info page.
-Update site/content/github-info.md.
-Create a pull request containing proposed changes.
-Pull Request Requirements
-Include:
+- Mona's notes: `notes/mona-notes.md`
+- GitHub Blog: https://github.blog/latest/
+- GitHub Changelog: https://github.blog/changelog/
 
-Sources reviewed
-Blog articles used
-Changelog entries used
-Summary of website changes
-Reason the changes are relevant
-Review Requirements
-Keep changes focused.
-Modify only approved files.
-Leave the pull request open for human review.
-Do not merge automatically.
+Identify updates relevant to Mona's GitHub Info page and update
+`site/content/github-info.md` with concise, practical information. Include
+source context for material from the GitHub Blog or Changelog.
+
+Only modify `site/content/github-info.md`. Do not modify any other repository
+files.
+
+Open a pull request for Mona to review. Include the sources reviewed, the blog
+articles and changelog entries used, a summary of the website changes, and why
+the changes are relevant. Keep the changes focused, leave the pull request open
+for human review, and do not merge it automatically. Do not write directly to
+`main`; use `safe-outputs` with `create-pull-request`.
